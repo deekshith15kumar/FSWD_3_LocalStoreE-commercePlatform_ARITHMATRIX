@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ product.name }}</h2>
+<img src="{{ product.image_url }}" alt="{{ product.name }}">
+<p>{{ product.description }}</p>
+<p>Price: ₹{{ product.price }}</p>
+<p>{{ 'In Stock' if product.stock > 0 else 'Out of Stock' }}</p>
+{% if product.stock > 0 %}
+    <a href="{{ url_for('add_to_cart', product_id=product.id) }}">Add to Cart</a>
+{% endif %}
+{% endblock %}
